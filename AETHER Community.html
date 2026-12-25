@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AETHER Community</title>
+<meta name="claude:search" content="Halaman penjelasan sinematik tentang AETHER Community, portal komunitas game dan developer. Menjelaskan fitur main game, like, unggah karya, dan chat, dengan latar matahari terbenam digital berwarna emas.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#0c1024;--deep:#05060f;--ink:#f3f1ff;--mute:#aaadc9;--gold:#f0c24b;--cyan:#4fd2ff;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+.hero{min-height:94vh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:4rem 1.25rem;background:var(--deep);border-block:6vh solid #000}
+.sun{position:absolute;width:min(70vw,28rem);aspect-ratio:1;border-radius:50%;bottom:8%;background:linear-gradient(var(--gold),#c2477a);animation:rise 3s ease-out both;-webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 19px);mask:repeating-linear-gradient(#000 0 14px,transparent 14px 19px);opacity:.7}
+.floor{position:absolute;inset:68% -60% -20%;background:repeating-linear-gradient(90deg,#4fd2ff55 0 1px,transparent 1px 60px),repeating-linear-gradient(#4fd2ff55 0 1px,transparent 1px 34px) var(--deep);transform:perspective(300px) rotateX(55deg);animation:run 3s linear infinite}
+.title{position:relative;text-shadow:0 4px 30px #000}
+h1{font-size:clamp(2.4rem,12vw,7rem);font-weight:800;animation:reveal 2.4s ease both}
+.title p{max-width:32rem;margin:1rem auto 2rem}
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:4px;background:var(--gold);color:#171006;font-weight:600;text-decoration:none;text-shadow:none}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@keyframes rise{from{transform:translateY(60%);opacity:0}}
+@keyframes run{to{background-position:0 34px}}
+@keyframes reveal{from{opacity:0;letter-spacing:.2em;filter:blur(16px)}}
+section{max-width:52rem;margin:auto;padding:6rem 1.25rem}
+h2{font-size:clamp(1.5rem,5vw,2.4rem);margin-bottom:1.25rem}
+p.m,dd{color:var(--mute)}
+dl>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.5rem 2rem;padding:2rem 0;border-top:1px solid #ffffff22}
+dt{font:600 1.2rem Unbounded,system-ui,sans-serif;color:var(--gold)}
+footer{background:#000;text-align:center;padding:4rem 1.25rem;color:var(--mute)}
+footer .btn{margin-top:1.5rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+#gate{min-height:92vh;display:grid;place-items:center;text-align:center;padding:2rem;background:radial-gradient(circle at 50% 0,#f0c24b33,transparent 60%),var(--deep)}
+#gate label{display:block;margin-top:2rem}
+#gate input{display:block;margin:.5rem auto 1rem;padding:.8rem;width:16rem;max-width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--gold);border-radius:4px;font:inherit}
+#gate button{border:0;font:600 1rem Manrope,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="gate"><div><h2>AETHER Community</h2><p>Khusus developer dan development.</p><label for="kode">Kode akses</label><input id="kode" type="password" autocomplete="off"><button class="btn" id="masuk">Masuk</button><p id="salah" role="alert"></p></div></div>
+<div id="isi" hidden>
+<header class="hero">
+<div class="sun"></div><div class="floor"></div>
+<div class="title">
+<h1>AETHER</h1>
+<p>Ruang khusus developer dan tim development.</p>
+<a class="btn" href="#tentang">Kenali AETHER</a>
+</div>
+</header>
+<main>
+<section id="tentang">
+<h2>Apa itu AETHER?</h2>
+<p class="m">AETHER Community adalah website komunitas yang dikembangkan oleh 0_0 F\N. Ruang ini ditujukan hanya untuk developer dan tim development: tempat menguji build, berbagi karya, dan membahas pengembangan.</p>
+</section>
+<section>
+<h2>Yang bisa kamu lakukan</h2>
+<dl>
+<div><dt>Mainkan game</dt><dd>Cari judul di katalog lalu mainkan langsung dari browser.</dd></div>
+<div><dt>Beri like</dt><dd>Masuk ke akunmu dan dukung game favoritmu.</dd></div>
+<div><dt>Unggah karya</dt><dd>Bagikan game berformat .html atau .app setelah subscribe channel resmi.</dd></div>
+<div><dt>Ngobrol bareng</dt><dd>Bertukar ide dengan gamer dan developer lewat chat komunitas.</dd></div>
+</dl>
+</section>
+</main>
+<footer>
+<p>Dukung komunitas lewat channel YouTube @Noob-o3z1y.</p>
+<a class="btn" href="https://www.youtube.com/@Noob-o3z1y" target="_blank" rel="noopener">Buka channel</a>
+</footer>
+</div>
+<script>
+const KODE='AETHER-DEV';
+const el=id=>document.getElementById(id);
+function cek(){if(el('kode').value===KODE){el('gate').remove();el('isi').hidden=false}else el('salah').textContent='Kode salah. Minta kode ke developer.'}
+el('masuk').onclick=cek;
+el('kode').onkeydown=e=>{if(e.key==='Enter')cek()};
+</script>
+</body>
+</html>
